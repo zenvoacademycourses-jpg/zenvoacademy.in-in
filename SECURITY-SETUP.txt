@@ -1,0 +1,18 @@
+ZENVO ACADEMY - WEBSITE SECURITY SETUP
+
+Included in this package:
+- .htaccess: Apache security headers, directory listing disabled, common hidden/config/backup files blocked.
+- .well-known/security.txt: responsible vulnerability reporting contact.
+
+IMPORTANT HOSTING STEPS
+1. Upload the contents of this ZIP into the website document root (usually public_html), preserving the .htaccess file and .well-known folder.
+2. Confirm a valid SSL certificate is active and that https://zenvoacademy.in loads without certificate warnings.
+3. In hosting and domain registrar accounts, enable two-factor authentication, use unique passwords, and remove unused FTP/SFTP accounts.
+4. Keep hosting software and any control-panel components updated. This site is primarily static HTML; do not upload database dumps, credentials, .env files, or backup archives into the public web root.
+5. Keep encrypted backups outside public_html and test restoring them.
+6. Keep payments on the configured trusted payment provider checkout. Never collect or store card numbers, CVV, UPI PINs, passwords, or OTPs on this website.
+7. If adding a form later, use server-side validation, spam protection/rate limiting, CSRF protection where applicable, and never expose private API keys in HTML or JavaScript.
+8. After deployment, test all pages, menu, fonts, payment links, WhatsApp links and any forms. If a browser feature stops working, review the Content-Security-Policy in .htaccess before changing it.
+
+LIMITATIONS
+These changes harden Apache-hosted delivery but cannot guarantee that a site is unhackable or protect a compromised hosting account, registrar, third-party payment provider, or visitor device. Some hosts use Nginx or a managed platform and ignore .htaccess; ask the host to configure equivalent headers at server/CDN level. The Content-Security-Policy permits inline scripts/styles because the current HTML uses inline code and styling. Review it if the site adds third-party scripts or embeds.

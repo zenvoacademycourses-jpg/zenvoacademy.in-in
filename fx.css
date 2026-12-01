@@ -1,0 +1,38 @@
+/* Zenvo FX layer: motion only, no layout/theme changes */
+@view-transition{navigation:auto}
+::view-transition-old(root){animation:.22s ease both fxo}::view-transition-new(root){animation:.45s cubic-bezier(.2,.7,.2,1) both fxi}
+@keyframes fxo{to{opacity:0;transform:translateY(-10px)}}@keyframes fxi{from{opacity:0;transform:translateY(14px)}}
+/* kinetic headings */
+.w{display:inline-block;overflow:hidden;vertical-align:top;padding:.1em 0 .18em;margin:-.1em 0 -.18em}
+.w>span{display:inline-block;transform:translateY(115%) rotate(4deg);transform-origin:0 100%;transition:transform .9s cubic-bezier(.2,.8,.2,1);transition-delay:calc(var(--wi)*55ms)}
+.fxs.fxin .w>span{transform:none}.rv h2.fxs{clip-path:none!important}
+/* scroll-linked text fill */
+.sw{opacity:.2;transition:opacity .35s}.sw.on{opacity:1}
+/* big blocks open like a curtain */
+.cx.in{animation:fxc 1.05s cubic-bezier(.7,0,.2,1) both}.box.cx.in{animation:fxc 1.05s cubic-bezier(.7,0,.2,1) both,boxglow 3.6s 1.6s infinite}
+@keyframes fxc{from{clip-path:inset(16% 12% 16% 12% round 30px);opacity:0}to{clip-path:inset(-90px round 30px);opacity:1}}
+/* ambient depth */
+.orb{position:absolute;border-radius:50%;pointer-events:none;filter:blur(54px);background:rgba(255,255,255,.55);animation:fxo2 15s ease-in-out infinite alternate;z-index:0}
+.orb.a{width:min(420px,60vw);height:min(420px,60vw);left:-6%;top:6%}.orb.b{width:min(340px,50vw);height:min(340px,50vw);right:-4%;bottom:2%;animation-duration:19s;animation-direction:alternate-reverse}
+@keyframes fxo2{to{transform:translate(70px,50px) scale(1.18)}}
+.psh{position:absolute;z-index:0;pointer-events:none;color:var(--ink,#0a1a4a);will-change:translate}
+.psh.r{width:90px;height:90px;border:4px dashed currentColor;border-radius:50%;opacity:.35}
+.psh.d{width:34px;height:34px;border-radius:50%;background:var(--y,#4da3ff);border:3px solid currentColor;opacity:.9}
+.psh.p{width:46px;height:46px;opacity:.4;background:linear-gradient(currentColor,currentColor) center/100% 6px no-repeat,linear-gradient(currentColor,currentColor) center/6px 100% no-repeat}
+.cur .psh{color:var(--y)}#pricing .psh{color:#fff}
+section>.wrap{position:relative;z-index:1}
+@media(max-width:700px){.psh.p,.psh.r{display:none}.psh.d{width:22px;height:22px}}
+/* nav behaviour + link roll */
+body>nav,.topbar{translate:0 var(--nt,0);transition:translate .45s cubic-bezier(.2,.7,.2,1),box-shadow .3s}
+@media(hover:hover) and (min-width:901px){.rt{display:inline-block;position:relative;overflow:hidden;height:1.4em;line-height:1.4em;vertical-align:middle}.rt>span{display:block;transition:transform .35s cubic-bezier(.2,.7,.2,1)}.rt::after{content:attr(data-t);position:absolute;left:0;top:100%;transition:transform .35s cubic-bezier(.2,.7,.2,1)}a:hover>.rt>span,a:hover>.rt::after{transform:translateY(-100%)}}
+/* hero video grows as you scroll */
+.vp{scale:var(--vs,1)}
+/* faq */
+details{overflow:hidden}
+/* inner pages */
+.fxr{opacity:0;translate:0 32px;transition:opacity .8s,translate .9s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}.fxr.fxin{opacity:1;translate:0 0}
+.hero{position:relative;overflow:hidden}.hero>.wrap{position:relative;z-index:1}.hero .orb{background:rgba(243,183,46,.35)}
+#fxbar{position:fixed;top:0;left:0;height:3px;width:0;background:var(--gold,#f3b72e);z-index:200}
+.policy-card,.post-card{transition:transform .25s,box-shadow .25s}
+@media(hover:hover){.post-card:hover{transform:translateY(-6px);box-shadow:0 18px 40px rgba(9,24,50,.14)}}
+@media(prefers-reduced-motion:reduce){.w>span{transform:none!important}.sw{opacity:1}.fxr{opacity:1;translate:none}.orb{animation:none}.cx.in{animation:none}}
